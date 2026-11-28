@@ -9,6 +9,7 @@ const ITEMS = [
   { href: "/", label: "Ask", hint: "Search your memory" },
   { href: "/library", label: "Library", hint: "Browse everything you hold" },
   { href: "/graph", label: "Graph", hint: "Visualise the knowledge graph" },
+  { href: "/studio", label: "Studio", hint: "CRAZYMAGE creative intelligence" },
   { href: "/think", label: "Think", hint: "What needs your attention" },
   { href: "/system", label: "System", hint: "Health, engines, settings" },
 ];
