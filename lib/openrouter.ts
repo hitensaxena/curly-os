@@ -12,12 +12,13 @@ const BASE = (
 ).replace(/\/+$/, "");
 
 export const CHAT_COMPLETIONS_URL = `${BASE}/chat/completions`;
-export const CHAT_MODEL = process.env.CURLYOS_CHAT_MODEL ?? "kimi-k3";
+export const CHAT_MODEL = process.env.CURLYOS_CHAT_MODEL ?? "beam-free";
 
 // Ordered failover chain (primary first, then backups). A model that 429s or
-// errors before the stream opens is skipped for the next. All three are
-// verified available on the OpenCode Go plan.
-const DEFAULT_CHAIN = "kimi-k3,claude-haiku-5-5,glm-5.3";
+// errors before the stream opens is skipped for the next. Both are free-tier
+// models on the OpenCode Go plan — same chain as CurlyOS-Core's NADAM/CURLYOS
+// model policy, so no paid inference is used anywhere in the system.
+const DEFAULT_CHAIN = "beam-free,hy4-flash-free";
 export const CHAT_MODEL_CHAIN: string[] = (() => {
   const raw = process.env.CURLYOS_CHAT_MODEL_CHAIN ?? DEFAULT_CHAIN;
   const chain = raw.split(",").map((s) => s.trim()).filter(Boolean);
